@@ -1,104 +1,112 @@
-/* css style sheet */
-
-*{
-  margin:0;
-  padding:0;
-}
-ul,li{list-style: none;}
-h1 {
-  font-weight: bold; /* 제목 글꼴 굵게 지정 */
-  color: rgb(28, 30, 30);
-}
-
-button{all: unset;}
-
-.menubut{
-  border: 0;
-  color: rgb(70, 70, 70);
-  background-color: transparent;
-}
-
-.mybut{
-  border: 0;
-  color: rgb(232, 232, 232);
-  background-color: transparent;
-}
-
-
-body{
-  margin: 0 auto;
-}
-
-section{
-  margin: 0 auto;
-  width: 1280px;
-}
-
-header{
-  height: 345px;
+/* 헤더 전체 스타일 */
+.header {
   width: 100%;
-  margin: 0 auto;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-family: 'Noto Sans KR', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding-bottom: 15px; /* 아래 공간 여유 */
 }
 
-#header_in{
-  text-align: center;
-  width: 1280px;
-  margin: 0 auto 120px ; /* 위 아래 50px, 좌우 auto */
-  display: flex;
-  padding: 50px 0 0 0;
-  
-}
-
-
-#login_ {
-  padding: 0 20px 0;
-  width: 1000px ;
+/* 상단 링크 바 */
+.top-bar {
+  background-color: #f5f5f5; /* 기존 색 유지 */
   text-align: right;
+  padding: 5px 20px;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #ddd;
 }
 
-#logo{
-  padding:0 20px 0;
-  text-align: left;
+.top-bar .top-links a {
+  margin-left: 20px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
 }
 
-#before > ul > li,
-#after > ul > li {
-    display: inline-block;
+.top-bar .top-links a:hover {
+  text-decoration: underline;
+  color: #2a5251; /* 기존 강조색 */
 }
 
-#before > ul > li > input,
-#after > ul > li > input {
-    color: #ffffff;
-    margin: 0 10px;
-    font-weight: bold;
-    text-shadow: 1px 1px 2px rgb(6, 62, 65);
+/* 헤더 메인 영역 높이 늘리기 */
+.header-main {
+  position: relative;
+  height: 140px;  /* 기존보다 더 길게 */
+  padding: 0 40px;
+  border-bottom: 2px solid #2a5251;
+  display: flex;
+  flex-direction: column;
 }
 
-.menu{
-  width: 100%;
-  background-color:rgb(42, 82, 81);
+/* 로고: 좌측 상단 고정 */
+.logo {
+  position: absolute;
+  top: 10px;
+  left: 40px;
 }
 
-
-#gnb{
-  width: 1280px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-#gnb > ul > li{
-  display:inline-block;
-}
-
-
-#gnb > ul > li > input{
-  font-size:19px;
-  color:#e0dede;
-  text-shadow: 1px 1px 2px rgb(2, 26, 27);
+.logo a {
+  font-size: 32px;
   font-weight: bold;
-  width:200px;
-  display:inline-block;
-  text-align: center;
-  margin: 30px 20px 30px 20px;
+  color: #2a5251; /* 기존 색 */
+  text-decoration: none;
+  user-select: none;
 }
 
+.logo a:hover {
+  color: #005040; /* 좀 더 진한 강조색 */
+  cursor: pointer;
+}
+
+/* 메뉴 바: 하단 중앙 정렬 */
+.main-nav {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav ul li a {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2a5251;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.main-nav ul li a:hover {
+  background-color: #2a5251;
+  color: white;
+  box-shadow: 0 6px 18px rgba(42, 82, 81, 0.6);
+  cursor: pointer;
+}
+
+/* 광고 배너 */
+.ad-banner {
+  max-width: 1280px;
+  margin: 20px auto 40px;
+  background-color: #e4f0f0;
+  border-radius: 12px;
+  height: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2a5251;
+  box-shadow: 0 6px 16px rgba(42, 82, 81, 0.3);
+}

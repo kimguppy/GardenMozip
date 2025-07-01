@@ -1,0 +1,136 @@
+<header class="header">
+  <div class="top-bar">
+    <div class="top-links">
+      <!-- 로그인 상태에 따라 토글 -->
+      <span id="user-profile" class="show-logged-in"></span>
+      <a href="#" class="show-logged-out" data-target="/login">로그인</a>
+      <a href="#" class="show-logged-out" data-target="/join">회원가입</a>
+      <a href="#" class="show-logged-out" data-target="/support">고객센터</a>
+
+      <button id="logout-btn" class="show-logged-in">로그아웃</button>
+      <a href="#" class="show-logged-in" data-target="/mypage">마이페이지</a>
+      <a href="#" class="show-logged-in" data-target="/support">고객센터</a>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <div class="logo">
+      <a href="#" id="logo-link">정원모집</a>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#" class="menu-link" data-target="/package">패키지 여행</a></li>
+        <li><a href="#" class="menu-link" data-target="/thema">테마 여행</a></li>
+        <li><a href="#" class="menu-link" data-target="/vacation">휴양지</a></li>
+        <li><a href="#" class="menu-link" data-target="/inn">마굿간/여관</a></li>
+      </ul>
+        
+    </nav>
+  </div>
+</header>
+
+<div class="ad-banner">
+  <img src="/images/prom3.jpg" alt="광고 배너" />
+</div>
+
+<style>
+  .show-logged-in { display: none; }
+  .show-logged-out { display: inline-block; }
+
+  body.logged-in .show-logged-in { display: inline-block; }
+  body.logged-in .show-logged-out { display: none; }
+
+  #user-profile {
+    font-weight: bold;
+    margin-right: 15px;
+    color: #2A5251;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: flex-end; /* 우측 정렬 */
+    align-items: center;
+    height: 40px; /* 고정 높이 */
+    line-height: 40px; /* 텍스트 수직 가운데 정렬 */
+    padding: 0 20px; /* 좌우 여백 */
+    box-sizing: border-box;
+    background-color: #fff; /* 필요 시 배경색 지정 */
+  }
+
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .top-links a, .top-links button {
+    background: none;
+    border: none;
+    color: #2A5251;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .top-links button:hover, .top-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* header-main 간격 유지 */
+  .header-main {
+    padding-top: 10px; /* top-bar 아래 간격 조절 */
+  }
+</style>
+
+<script>
+  function updateUserProfile(userName) {
+    const profile = document.getElementById('user-profile');
+    if (!profile) return;
+
+    if (userName) {
+      profile.textContent = `${userName} 님`;
+      document.body.classList.add('logged-in');
+    } else {
+      profile.textContent = '';
+      document.body.classList.remove('logged-in');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const res = await fetch('/api/userinfo', { credentials: 'include' });
+      const result = await res.json();
+
+      if (result.code === 0) {
+        updateUserProfile(result.data.name);
+      } else {
+        updateUserProfile(null);
+      }
+    } catch {
+      updateUserProfile(null);
+    }
+
+    document.getElementById('logout-btn')?.addEventListener('click', async () => {
+      if (!confirm('로그아웃하시겠습니까?')) return;
+
+      try {
+        const res = await fetch('/logout', {
+          method: 'POST',
+          credentials: 'include',
+        });
+        const result = await res.json();
+
+        if (result.code === 0) {
+          updateUserProfile(null);
+          alert('로그아웃 되었습니다.');
+        } else {
+          alert(result.msg || '로그아웃 실패');
+        }
+      } catch {
+        alert('로그아웃 중 오류가 발생했습니다.');
+      }
+    });
+  });
+</script>

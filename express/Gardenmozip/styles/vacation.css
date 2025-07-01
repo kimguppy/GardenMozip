@@ -1,73 +1,79 @@
-
-
-.section_wrap {
-  flex-direction: column;
+/* 후기 리스트 스타일 */
+#posts {
+  list-style: none;
+  padding: 0;
+  margin: 30px auto;
+  max-width: 800px;
 }
 
-.gallery {
-  display: flex;
-  justify-content: center; 
+#posts li {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  line-height: 1.6;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-.gallery_wrap {
-  position: relative; 
-  height: 350px;
-  width: 400px;
-  display: flex;
+/* 로그인 상태 메시지 */
+#login-status,
+#login-message {
+  text-align: center;
+  margin: 12px 0;
+  font-size: 14px;
+  color: #444;
 }
 
-.gallery__item {
-  height: 350px;
-  width: 400px;
-  align-items: center;
-  flex-direction: column;
-  display: flex;
-  margin: auto;
-  background-color: white;
+/* 작성 폼 전체 영역 */
+#write-form {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
 
-.gallery__img {
-  height: 210px;
-  width: 360px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin: 20px;
-  flex-direction: row;
+#write-form h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
 }
 
-.content {
-  width: 360px;
-  height: 100px;
-  margin: 0px 20px 20px 20px;
-  flex-direction: row;
+/* 제목 입력 */
+#post-title {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
 }
 
-
-.gallery__item{
-  filter: brightness(1);
+/* 내용 입력 */
+#post-content {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
 }
 
-.gallery__item:hover {
-  filter: brightness(0.5);
-  transition: 0.2s;
-}
-
-.gallery_wrap .button {
-  position: absolute;
-  top: 50%; 
-  left: 50%; 
-  font-size: 22px;
-  padding: 8px 16px;
+/* 등록 버튼 */
+#submit-post {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #4ECDC4;
   color: white;
+  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  border: 2px solid white; 
-  display: none; 
-  transform: translate(-50%, -50%); /* 버튼을 가운데로 정렬 */
-  z-index: 1;
+  transition: background-color 0.2s;
 }
-.gallery_wrap:hover .button { display: block; }
 
-.main { font-size: 15px;  color: black; justify-content: flex-start; }
-
-.price { font-size: 15px; color: black; justify-content: flex-end; }
+#submit-post:hover {
+  background-color: #3bb7a9;
+}

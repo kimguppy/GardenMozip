@@ -1,0 +1,194 @@
+/* 기본 스타일 */
+/* body는 전체 배경 전용 (화면 전체 너비) */
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  margin: 0;
+  padding: 0 0 60px;
+  color: #2a5251;
+}
+
+/* 가운데 정렬용 컨테이너 */
+.main-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+
+h1 {
+  text-align: center;
+  font-weight: 900;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #2a5251;
+}
+
+#login-status {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #555;
+}
+
+#posts {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 50px;
+}
+
+#posts li {
+  background: #ffffff;
+  padding: 18px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(42,82,81,0.12);
+  margin-bottom: 18px;
+  transition: box-shadow 0.3s ease;
+  cursor: default;
+}
+
+#posts li:hover {
+  box-shadow: 0 8px 20px rgba(42,82,81,0.22);
+}
+
+#posts li strong {
+  display: block;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #1565c0;
+}
+
+/* 글쓰기 폼 */
+/* =========================
+   ✍ 글쓰기 폼 스타일 개선
+============================ */
+#write-form {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(42, 82, 81, 0.1);
+  display: none;
+  animation: fadeInUp 0.3s ease-in-out;
+  transition: box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#write-form:hover {
+  box-shadow: 0 14px 32px rgba(30, 136, 229, 0.15);
+}
+
+#write-form h2 {
+  margin: 0;
+  font-weight: 800;
+  color: #1e88e5;
+  font-size: 1.8rem;
+  border-left: 5px solid #1e88e5;
+  padding-left: 14px;
+  background: linear-gradient(to right, #e3f2fd, transparent);
+}
+
+/* 입력 공통 */
+#write-form input[type="text"],
+#write-form textarea {
+  width: 100%;
+  border: 2px solid #bbdefb;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f7fbff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#write-form input[type="text"]:focus,
+#write-form textarea:focus {
+  border-color: #2196f3;
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.2);
+  outline: none;
+}
+
+#write-form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* 등록 버튼 */
+#write-form button {
+  align-self: flex-end;
+  background-color: #1e88e5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#write-form button:hover {
+  background-color: #1565c0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(21, 101, 192, 0.2);
+}
+
+/* 애니메이션 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 안내 메시지 */
+#login-message {
+  text-align: center;
+  color: #a94442;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* 기존 스타일 그대로 두고, 아래 추가 */
+
+/* 글쓰기 버튼 (처음엔 글쓰기 폼 숨겨두고 버튼만 보이게) */
+#btn-show-write {
+  display: block;
+  margin: 0 auto 30px auto;
+  background-color: #1e88e5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 36px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-show-write:hover {
+  background-color: #1565c0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(21, 101, 192, 0.2);
+}
+
+/* 취소 버튼 (글쓰기 폼 내부) */
+#btn-cancel-write {
+  background-color: #aaa;
+  margin-left: 12px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#btn-cancel-write:hover {
+  background-color: #888;
+}

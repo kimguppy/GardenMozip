@@ -1,0 +1,27 @@
+<!-- basketModal.html -->
+<div id="basket-detail" tabindex="-1" style="display:none;">
+  <div class="basket-detail-container" role="dialog" aria-modal="true" aria-labelledby="basket-name">
+    <div class="basket-img">
+      <div id="basket-img-large" style="width: 100%; height: 100%; border-radius: 12px;"></div>
+    </div>
+    <div class="basket-info">
+      <h2 id="basket-name">상품 이름</h2>
+      <div class="basket-price">0 루피</div>
+
+      <label for="travel-date">여행 날짜</label>
+      <input type="date" id="travel-date" />
+
+      <label for="people-count">인원 수</label>
+      <select id="people-count">
+        <option value="1">1명</option>
+        <option value="2">2명</option>
+        <option value="3">3명</option>
+        <option value="4">4명</option>
+      </select>
+
+      <button id="add-to-basket-btn">장바구니에 담기</button>
+    </div>
+
+    <button id="close-basket-btn" aria-label="닫기">&times;</button>
+  </div>
+</div>

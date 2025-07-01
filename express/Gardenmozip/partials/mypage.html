@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>마이페이지</title>
+  <link rel="stylesheet" href="/styles/mypage.css" />
+</head>
+<body>
+  <div id="header_container"></div>
+
+  <main class="mypage-container">
+    <section class="profile-section">
+      <h2>내 프로필</h2>
+      <div class="profile-info">
+        <p><strong>이름:</strong> <span id="profile-name">-</span></p>
+        <p><strong>아이디:</strong> <span id="profile-id">-</span></p>
+      </div>
+    </section>
+
+    <section class="basket-section">
+      <h2>내 여행 상품 장바구니</h2>
+      <div id="basket-list" class="basket-list">
+        <p>아직 담은 상품이 없습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer_container"></div>
+
+  <script src="/scripts/mypage.js" type="module"></script>
+</body>
+</html>
